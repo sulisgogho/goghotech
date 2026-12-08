@@ -64,6 +64,13 @@ const SparkIcon = (props: IconProps) => (
   </Icon>
 );
 
+const BuildingIcon = (props: IconProps) => (
+  <Icon {...props}>
+    <path d="M4 20h16M6 20V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v14" />
+    <path d="M10 9h.01M14 9h.01M10 13h.01M14 13h.01M10 20v-3a2 2 0 0 1 4 0v3" />
+  </Icon>
+);
+
 const ChartIcon = (props: IconProps) => (
   <Icon {...props}>
     <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />
@@ -123,6 +130,7 @@ const apps = [
     tone: "mint",
     size: "standard",
     detail: "Pahami arus kasmu",
+    href: "https://fin.goghotech.my.id/",
   },
   {
     name: "GoTest",
@@ -131,6 +139,7 @@ const apps = [
     tone: "amber",
     size: "standard",
     detail: "Belajar lebih terarah",
+    href: "https://test.goghotech.my.id/",
   },
   {
     name: "GoGames",
@@ -139,6 +148,7 @@ const apps = [
     tone: "rose",
     size: "wide",
     detail: "Play. Refresh. Repeat.",
+    href: "https://games.goghotech.my.id/",
   },
 ];
 
@@ -156,6 +166,13 @@ const services = [
     subtitle: "Digital Invitations",
     description: "Undangan digital premium yang personal, interaktif, dan mudah dibagikan.",
     icon: SparkIcon,
+  },
+  {
+    label: "03 / MANAGEMENT",
+    name: "GoKost",
+    subtitle: "Kost Management",
+    description: "Sistem manajemen kost modern untuk kelola kamar, tagihan bulanan, dan penghuni dalam satu dashboard.",
+    icon: BuildingIcon,
   },
 ];
 
@@ -187,11 +204,11 @@ function AppCard({ app }: { app: (typeof apps)[number] }) {
         <span className="eyebrow">{app.detail}</span>
         <h3>{app.name}</h3>
         <p>{app.description}</p>
-        <a 
-          className="text-link" 
-          href={"href" in app ? app.href : "#contact"}
-          target={"href" in app ? "_blank" : undefined}
-          rel={"href" in app ? "noopener noreferrer" : undefined}
+        <a
+          className="text-link"
+          href={app.href}
+          target="_blank"
+          rel="noopener noreferrer"
         >
           Buka Aplikasi <Arrow />
         </a>
@@ -273,6 +290,7 @@ export default function App() {
               <span>PRODUCTIVITY</span><i /> <span>DIGITAL EXPERIENCES</span><i />
               <span>EDUCATION</span><i /> <span>BUSINESS INTELLIGENCE</span><i />
               <span>PRODUCTIVITY</span><i /> <span>DIGITAL EXPERIENCES</span><i />
+              <span>EDUCATION</span><i /> <span>BUSINESS INTELLIGENCE</span><i />
             </div>
           </div>
         </section>
@@ -316,6 +334,17 @@ export default function App() {
                       {index === 1 && <div className="mini-invite">
                         <i className="invite-orbit" />
                         <span>G</span><small>YOU’RE INVITED</small>
+                      </div>}
+                      {index === 2 && <div className="mini-kost">
+                        <div className="kost-head">
+                          <span>ROOMS</span>
+                          <b>92%</b>
+                        </div>
+                        <div className="kost-rooms">
+                          <i className="occupied" /><i className="occupied" /><i className="occupied" />
+                          <i className="occupied" /><i className="occupied" /><i />
+                        </div>
+                        <div className="kost-foot"><i /><span>BILLING SYNCED</span></div>
                       </div>}
                       <div className="service-icon"><ServiceIcon /></div>
                     </div>
@@ -377,12 +406,16 @@ export default function App() {
             <h3>Products</h3>
             <a href="https://notes.goghotech.my.id/" target="_blank" rel="noopener noreferrer">GoNotes</a>
             <a href="https://lib.goghotech.my.id/" target="_blank" rel="noopener noreferrer">GoLib</a>
-            <a href="#apps">GoFin</a>
-            <a href="#apps">GoTest</a>
+            <a href="https://fin.goghotech.my.id/" target="_blank" rel="noopener noreferrer">GoFin</a>
+            <a href="https://test.goghotech.my.id/" target="_blank" rel="noopener noreferrer">GoTest</a>
+            <a href="https://games.goghotech.my.id/" target="_blank" rel="noopener noreferrer">GoGames</a>
           </div>
           <div>
             <h3>Services</h3>
-            <a href="#services">Custom Web</a><a href="#services">Digital Invitation</a><a href="#education">GoEdukasi</a>
+            <a href="#services">Custom Web</a>
+            <a href="#services">Digital Invitation</a>
+            <a href="#services">GoKost</a>
+            <a href="#education">GoEdukasi</a>
           </div>
           <div>
             <h3>Let’s connect</h3>
