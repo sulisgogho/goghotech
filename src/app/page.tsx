@@ -1,5 +1,4 @@
 import type { ReactNode, SVGProps } from "react";
-import Image from "next/image";
 
 type IconProps = SVGProps<SVGSVGElement>;
 
@@ -68,12 +67,6 @@ const BuildingIcon = (props: IconProps) => (
   <Icon {...props}>
     <path d="M4 20h16M6 20V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v14" />
     <path d="M10 9h.01M14 9h.01M10 13h.01M14 13h.01M10 20v-3a2 2 0 0 1 4 0v3" />
-  </Icon>
-);
-
-const ChartIcon = (props: IconProps) => (
-  <Icon {...props}>
-    <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />
   </Icon>
 );
 
@@ -159,20 +152,23 @@ const services = [
     subtitle: "Custom Web",
     description: "Website dan web app berperforma tinggi, dirancang khusus untuk tujuan bisnismu.",
     icon: CodeIcon,
+    href: "https://goweb-sigma.vercel.app/",
   },
   {
     label: "02 / EXPERIENCE",
     name: "GoVite",
     subtitle: "Digital Invitations",
-    description: "Undangan digital premium yang personal, interaktif, dan mudah dibagikan.",
+    description: "Undangan digital personal, interaktif, dan mudah dibagikan ke tamu.",
     icon: SparkIcon,
+    href: "https://inv.goghotech.my.id/",
   },
   {
     label: "03 / MANAGEMENT",
     name: "GoKost",
     subtitle: "Kost Management",
-    description: "Sistem manajemen kost modern untuk kelola kamar, tagihan bulanan, dan penghuni dalam satu dashboard.",
+    description: "Sistem manajemen kost untuk kelola kamar, tagihan bulanan, dan penghuni dalam satu dashboard.",
     icon: BuildingIcon,
+    href: null,
   },
 ];
 
@@ -352,7 +348,18 @@ export default function App() {
                     <h3>{service.name}</h3>
                     <h4>{service.subtitle}</h4>
                     <p>{service.description}</p>
-                    <Button variant="light" disabled>Coming Soon</Button>
+                    {service.href ? (
+                      <a
+                        className="button button-light"
+                        href={service.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Lihat Layanan <Arrow />
+                      </a>
+                    ) : (
+                      <Button variant="light" disabled>Segera Hadir</Button>
+                    )}
                   </article>
                 );
               })}
@@ -418,14 +425,14 @@ export default function App() {
             <a href="#education">GoEdukasi</a>
           </div>
           <div>
-            <h3>Let’s connect</h3>
-            <a href="mailto:hello@goghotech.com">hello@goghotech.com</a>
-            <a href="#top">Instagram</a><a href="#top">LinkedIn</a>
+            <h3>Kontak</h3>
+            <a href="mailto:goghotech123@gmail.com">goghotech123@gmail.com</a>
+            <a href="https://wa.me/6282233447474" target="_blank" rel="noopener noreferrer">WhatsApp</a>
           </div>
         </div>
         <div className="container footer-bottom">
-          <span>© 2025 Goghotech. Made for progress.</span>
-          <div><a href="#top">Privacy</a><a href="#top">Terms</a></div>
+          <span>© 2026 Goghotech.</span>
+          <div><a href="#apps">Apps</a><a href="#services">Services</a></div>
         </div>
       </footer>
     </div>

@@ -1049,3 +1049,8 @@ footer { padding: 76px 0 32px; color: #94a3b8; background: #07151a; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
+
+:where(a, button):focus-visible {
+  outline: 2px solid #0f766e;
+  outline-offset: 2px;
+}
