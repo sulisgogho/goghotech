@@ -3,7 +3,7 @@ import '../index.css';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://goghotech.my.id'),
-  title: 'Goghotech — Ekosistem Aplikasi Digital & Studio Web',
+  title: 'Goghotech',
   description: 'Ekosistem aplikasi produktivitas, edukasi, dan layanan digital Indonesia.',
   icons: {
     icon: '/logo.png',
