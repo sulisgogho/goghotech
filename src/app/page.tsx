@@ -188,7 +188,7 @@ const services = [
     description:
       "Undangan web elegan yang mudah dibagikan lewat WhatsApp, lengkap dengan nama tamu, peta lokasi, dan RSVP.",
     icon: SparkIcon,
-    href: "https://inv.goghotech.my.id/",
+    href: null,
   },
   {
     label: "03 / PROPERTI",
@@ -243,13 +243,6 @@ function AppCard({ app }: { app: (typeof apps)[number] }) {
 }
 
 export default function App() {
-  const waStudent =
-    "https://wa.me/6282233447474?text=" +
-    encodeURIComponent("Halo Goghotech, saya ingin daftar les privat GoEdukasi untuk siswa.");
-  const waTutor =
-    "https://wa.me/6282233447474?text=" +
-    encodeURIComponent("Halo Goghotech, saya tertarik bergabung sebagai pengajar di GoEdukasi.");
-
   return (
     <div className="site-shell">
       <header className="nav-wrap">
@@ -280,7 +273,7 @@ export default function App() {
               </p>
               <div className="hero-actions">
                 <Button href="#apps">Lihat Semua Aplikasi <Arrow /></Button>
-                <Button href="#services" variant="secondary">Jasa Website &amp; Undangan</Button>
+                <Button href="#services" variant="secondary">Lihat Layanan</Button>
               </div>
               <div className="hero-proof">
                 <div><strong>Rp 5rb</strong><span>Mulai<br />per bulan</span></div>
@@ -412,11 +405,11 @@ export default function App() {
         <section className="education-section" id="education">
           <div className="container education-grid">
             <div className="education-copy">
-              <span className="kicker">03 / GOEDUKASI</span>
+              <span className="kicker">03 / GOEDUKASI · SEGERA HADIR</span>
               <h2>Les privat yang<br />pas dengan <span>ritmemu.</span></h2>
               <p>
-                Temukan pengajar privat untuk belajar online maupun tatap muka. Jadwal bisa
-                diatur sesuai kesibukan dan materi mengikuti kebutuhan siswa.
+                Sedang kami siapkan: platform les privat untuk belajar online maupun tatap
+                muka dengan jadwal fleksibel dan materi sesuai kebutuhan siswa.
               </p>
               <ul>
                 <li><span>✓</span> Pengajar berpengalaman dan terseleksi</li>
@@ -424,8 +417,7 @@ export default function App() {
                 <li><span>✓</span> Materi dan jadwal fleksibel sesuai kebutuhan</li>
               </ul>
               <div className="education-actions">
-                <Button href={waStudent} external>Daftar Siswa <Arrow /></Button>
-                <Button href={waTutor} variant="secondary" external>Gabung Pengajar</Button>
+                <Button disabled>Segera Hadir</Button>
               </div>
             </div>
             <div className="education-art" aria-label="Ilustrasi les privat GoEdukasi">
@@ -468,9 +460,9 @@ export default function App() {
           <div>
             <h3>Layanan</h3>
             <a href="https://goweb-sigma.vercel.app/" target="_blank" rel="noopener noreferrer">GoWeb</a>
-            <a href="https://inv.goghotech.my.id/" target="_blank" rel="noopener noreferrer">GoVite</a>
-            <a href="#services">GoKost</a>
-            <a href="#education">GoEdukasi</a>
+            <a href="#services">GoVite (Segera Hadir)</a>
+            <a href="#services">GoKost (Segera Hadir)</a>
+            <a href="#education">GoEdukasi (Segera Hadir)</a>
           </div>
           <div>
             <h3>Kontak</h3>
