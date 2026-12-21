@@ -77,11 +77,13 @@ function Button({
   href,
   variant = "primary",
   disabled,
+  external,
 }: {
   children: ReactNode;
   href?: string;
   variant?: "primary" | "secondary" | "dark" | "light" | "outline-light";
   disabled?: boolean;
+  external?: boolean;
 }) {
   if (disabled) {
     return (
@@ -91,7 +93,11 @@ function Button({
     );
   }
   return (
-    <a className={`button button-${variant}`} href={href}>
+    <a
+      className={`button button-${variant}`}
+      href={href}
+      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+    >
       {children}
     </a>
   );
@@ -100,73 +106,96 @@ function Button({
 const apps = [
   {
     name: "GoNotes",
-    description: "Catat ide, susun pekerjaan, dan temukan kembali hal penting dengan cepat.",
+    description:
+      "Atur daftar tugas, bangun kebiasaan harian, tulis jurnal, dan kerja fokus dengan timer Pomodoro tanpa distraksi.",
     icon: NoteIcon,
     tone: "blue",
     size: "wide",
-    detail: "Fokus, tanpa distraksi",
+    detail: "Gratis coba 7 hari",
+    price: "Mulai Rp 5.000/bln",
+    priceNote: "atau Rp 50.000/tahun",
+    cta: "Coba Gratis 7 Hari",
     href: "https://notes.goghotech.my.id/",
   },
   {
     name: "GoLib",
-    description: "Perpustakaan digital personal untuk semua bacaan dan referensimu.",
+    description:
+      "Baca koleksi buku digital langsung dari HP atau laptop. Halaman terakhir tersimpan otomatis dan bisa request buku baru.",
     icon: BookIcon,
     tone: "violet",
     size: "standard",
-    detail: "Koleksi dalam satu tempat",
+    detail: "Gratis coba 7 hari",
+    price: "Mulai Rp 5.000/bln",
+    priceNote: "atau Rp 50.000/tahun",
+    cta: "Mulai Baca Gratis",
     href: "https://lib.goghotech.my.id/",
   },
   {
     name: "GoFin",
-    description: "Pencatatan finansial yang sederhana untuk keputusan yang lebih cerdas.",
+    description:
+      "Catat pengeluaran, pemasukan, target anggaran bulanan, sampai patungan pasangan — tinggal unduh laporan Excel kapan saja.",
     icon: WalletIcon,
     tone: "mint",
     size: "standard",
-    detail: "Pahami arus kasmu",
+    detail: "Gratis coba 14 hari",
+    price: "Mulai Rp 5.000/bln",
+    priceNote: "atau Rp 50.000/tahun",
+    cta: "Coba Gratis 14 Hari",
     href: "https://fin.goghotech.my.id/",
   },
   {
     name: "GoTest",
-    description: "Buat latihan, ukur progres, dan tingkatkan kemampuan secara konsisten.",
+    description:
+      "Latihan Test Koran (Kraepelin & Pauli) gratis dengan grafik stamina kerja, plus paket simulasi CAT SKD CPNS.",
     icon: TestIcon,
     tone: "amber",
     size: "standard",
-    detail: "Belajar lebih terarah",
+    detail: "Gratis · Paket VIP tersedia",
+    price: "Gratis / VIP Rp 49.000",
+    priceNote: "sekali bayar untuk paket VIP",
+    cta: "Mulai Latihan",
     href: "https://test.goghotech.my.id/",
   },
   {
     name: "GoGames",
-    description: "Koleksi mini games yang menyenangkan untuk rehat sejenak di sela aktivitas.",
+    description:
+      "5 mini games asah memori, hitung cepat bersuara, dan kartu ngobrol pasangan untuk rehat sejenak di sela aktivitas.",
     icon: GameIcon,
     tone: "rose",
     size: "wide",
-    detail: "Play. Refresh. Repeat.",
+    detail: "Langsung main di browser",
+    price: "Gratis dimainkan",
+    priceNote: "tanpa perlu install",
+    cta: "Main Sekarang",
     href: "https://games.goghotech.my.id/",
   },
 ];
 
 const services = [
   {
-    label: "01 / PRODUCT",
+    label: "01 / WEBSITE",
     name: "GoWeb",
-    subtitle: "Custom Web",
-    description: "Website dan web app berperforma tinggi, dirancang khusus untuk tujuan bisnismu.",
+    subtitle: "Pembuatan Website Kustom",
+    description:
+      "Website profil usaha, toko online, hingga dashboard web kustom yang cepat dibuka di HP maupun laptop.",
     icon: CodeIcon,
     href: "https://goweb-sigma.vercel.app/",
   },
   {
-    label: "02 / EXPERIENCE",
+    label: "02 / UNDANGAN",
     name: "GoVite",
-    subtitle: "Digital Invitations",
-    description: "Undangan digital personal, interaktif, dan mudah dibagikan ke tamu.",
+    subtitle: "Undangan Pernikahan Digital",
+    description:
+      "Undangan web elegan yang mudah dibagikan lewat WhatsApp, lengkap dengan nama tamu, peta lokasi, dan RSVP.",
     icon: SparkIcon,
     href: "https://inv.goghotech.my.id/",
   },
   {
-    label: "03 / MANAGEMENT",
+    label: "03 / PROPERTI",
     name: "GoKost",
-    subtitle: "Kost Management",
-    description: "Sistem manajemen kost untuk kelola kamar, tagihan bulanan, dan penghuni dalam satu dashboard.",
+    subtitle: "Aplikasi Manajemen Kost",
+    description:
+      "Catat kamar kosong, tagihan bulanan, dan data penghuni kost dalam satu layar tanpa pembukuan kertas.",
     icon: BuildingIcon,
     href: null,
   },
@@ -178,7 +207,7 @@ function AppCard({ app }: { app: (typeof apps)[number] }) {
     <article className={`app-card app-${app.tone} ${app.size === "wide" ? "app-wide" : ""}`}>
       <div className="app-top">
         <div className="app-icon"><AppIcon /></div>
-        <span className="app-number">G / {String(apps.indexOf(app) + 1).padStart(2, "0")}</span>
+        <span className="app-price-pill">{app.price}</span>
       </div>
       <div className={`app-preview preview-${app.name.toLowerCase()}`} aria-hidden="true">
         {app.name === "GoNotes" && <>
@@ -190,14 +219,14 @@ function AppCard({ app }: { app: (typeof apps)[number] }) {
           <div className="fin-ring"><span>68%</span></div>
           <div className="fin-line"><i /><i /><i /><i /><i /></div>
         </>}
-        {app.name === "GoTest" && <div className="test-score"><span>9/10</span><i>Excellent</i></div>}
+        {app.name === "GoTest" && <div className="test-score"><span>9/10</span><i>Akurat</i></div>}
         {app.name === "GoGames" && <>
           <div className="game-board">{[0,1,2,3,4,5,6,7,8].map((cell) => <i key={cell} />)}</div>
-          <div className="game-score">BEST<br/><b>12,480</b></div>
+          <div className="game-score">SKOR<br/><b>12.480</b></div>
         </>}
       </div>
       <div className="app-content">
-        <span className="eyebrow">{app.detail}</span>
+        <span className="eyebrow">{app.detail} · {app.priceNote}</span>
         <h3>{app.name}</h3>
         <p>{app.description}</p>
         <a
@@ -206,7 +235,7 @@ function AppCard({ app }: { app: (typeof apps)[number] }) {
           target="_blank"
           rel="noopener noreferrer"
         >
-          Buka Aplikasi <Arrow />
+          {app.cta} <Arrow />
         </a>
       </div>
     </article>
@@ -214,6 +243,13 @@ function AppCard({ app }: { app: (typeof apps)[number] }) {
 }
 
 export default function App() {
+  const waStudent =
+    "https://wa.me/6282233447474?text=" +
+    encodeURIComponent("Halo Goghotech, saya ingin daftar les privat GoEdukasi untuk siswa.");
+  const waTutor =
+    "https://wa.me/6282233447474?text=" +
+    encodeURIComponent("Halo Goghotech, saya tertarik bergabung sebagai pengajar di GoEdukasi.");
+
   return (
     <div className="site-shell">
       <header className="nav-wrap">
@@ -223,11 +259,11 @@ export default function App() {
             <span>Goghotech</span>
           </a>
           <div className="nav-links">
-            <a href="#apps">Apps</a>
-            <a href="#services">Services</a>
-            <a href="#education">Education</a>
+            <a href="#apps">Aplikasi</a>
+            <a href="#services">Layanan</a>
+            <a href="#education">GoEdukasi</a>
           </div>
-          <Button href="#contact" variant="dark">Contact Us <Arrow /></Button>
+          <Button href="#contact" variant="dark">Hubungi Kami <Arrow /></Button>
         </nav>
       </header>
 
@@ -236,37 +272,37 @@ export default function App() {
           <div className="hero-glow" aria-hidden="true" />
           <div className="hero-layout">
             <div className="hero-copy-wrap">
-              <div className="hero-badge"><span /> Built for Indonesian progress</div>
-              <h1>Satu ekosistem.<br />Lebih banyak<br /><span>kemungkinan.</span></h1>
+              <h1>Aplikasi harian praktis,<br />mulai <span>Rp 5.000/bulan.</span></h1>
               <p className="hero-copy">
-                Produk digital, solusi bisnis, dan pendidikan—dirancang sebagai satu
-                ekosistem untuk membuat langkah besarmu terasa lebih sederhana.
+                Dari catat keuangan, baca buku digital, atur jadwal &amp; kebiasaan, sampai
+                latihan psikotes. Langsung bisa dicoba gratis pakai akun Google — ringan
+                dibuka di HP maupun laptop.
               </p>
               <div className="hero-actions">
-                <Button href="#apps">Jelajahi Ekosistem <Arrow /></Button>
-                <Button href="#services" variant="secondary">Mulai Proyek</Button>
+                <Button href="#apps">Lihat Semua Aplikasi <Arrow /></Button>
+                <Button href="#services" variant="secondary">Jasa Website &amp; Undangan</Button>
               </div>
               <div className="hero-proof">
-                <div><strong>05</strong><span>Digital<br />products</span></div>
-                <div><strong>03</strong><span>Business<br />services</span></div>
-                <div><strong>01</strong><span>Connected<br />ecosystem</span></div>
+                <div><strong>Rp 5rb</strong><span>Mulai<br />per bulan</span></div>
+                <div><strong>5</strong><span>Aplikasi<br />siap pakai</span></div>
+                <div><strong>Gratis</strong><span>Coba dulu<br />via Google</span></div>
               </div>
             </div>
-            <div className="hero-stage" aria-label="Ekosistem produk Goghotech">
+            <div className="hero-stage" aria-label="Pratinjau aplikasi Goghotech">
               <div className="stage-grid" />
               <div className="stage-word">GO</div>
-              <div className="stage-label label-one">PRODUCTIVITY<br /><b>IN MOTION</b></div>
-              <div className="stage-label label-two">GOGHOTECH®<br /><b>EST. 2025</b></div>
+              <div className="stage-label label-one">RINGAN &amp; CEPAT<br /><b>DI HP ATAU LAPTOP</b></div>
+              <div className="stage-label label-two">MULAI RP 5.000/BLN<br /><b>ATAU RP 50.000/THN</b></div>
               <div className="product-window window-notes">
                 <div className="window-bar"><span>GoNotes</span><i /><i /></div>
-                <small>TODAY'S FOCUS</small>
-                <strong>Design what<br />matters.</strong>
+                <small>FOKUS HARI INI</small>
+                <strong>Bereskan target<br />lebih tenang.</strong>
                 <div className="window-lines"><i /><i /><i /></div>
               </div>
               <div className="product-window window-fin">
                 <div className="window-bar"><span>GoFin</span><i /></div>
-                <span className="balance-label">MONTHLY BALANCE</span>
-                <strong>+18.4%</strong>
+                <span className="balance-label">SISA ANGGARAN</span>
+                <strong>+18,4%</strong>
                 <div className="stage-chart">{[38,52,45,70,62,86,74,96].map((height, index) => <i key={index} style={{ height: `${height}%` }} />)}</div>
               </div>
               <div className="stage-orb">
@@ -274,19 +310,19 @@ export default function App() {
                 <i />
               </div>
               <div className="stage-ticker">
-                <span>CREATE</span><i /> <span>CONNECT</span><i /> <span>GROW</span>
+                <span>CATAT</span><i /> <span>BACA</span><i /> <span>LATIHAN</span>
               </div>
               <div className="stage-status">
-                <i /><span>All systems<br /><b>beautifully connected</b></span>
+                <i /><span>Langsung jalan<br /><b>tanpa ribet install</b></span>
               </div>
             </div>
           </div>
           <div className="hero-marquee" aria-hidden="true">
             <div>
-              <span>PRODUCTIVITY</span><i /> <span>DIGITAL EXPERIENCES</span><i />
-              <span>EDUCATION</span><i /> <span>BUSINESS INTELLIGENCE</span><i />
-              <span>PRODUCTIVITY</span><i /> <span>DIGITAL EXPERIENCES</span><i />
-              <span>EDUCATION</span><i /> <span>BUSINESS INTELLIGENCE</span><i />
+              <span>GONOTES · RP 5.000/BLN</span><i /> <span>GOLIB · RP 5.000/BLN</span><i />
+              <span>GOFIN · RP 5.000/BLN</span><i /> <span>GOTEST · SIMULASI CPNS</span><i />
+              <span>GOGAMES · GRATIS</span><i /> <span>GONOTES · RP 5.000/BLN</span><i />
+              <span>GOLIB · RP 5.000/BLN</span><i /> <span>GOFIN · RP 5.000/BLN</span><i />
             </div>
           </div>
         </section>
@@ -295,10 +331,13 @@ export default function App() {
           <div className="container">
             <div className="section-heading">
               <div>
-                <span className="kicker">01 / THE GO-SERIES</span>
-                <h2>Alat digital untuk<br /><em>hidup yang bergerak.</em></h2>
+                <span className="kicker">01 / APLIKASI SIAP PAKAI</span>
+                <h2>Pilih yang kamu butuh,<br /><em>coba gratis dulu.</em></h2>
               </div>
-              <p>Sederhana untuk digunakan, powerful saat dibutuhkan. Semua dirancang untuk bekerja selaras dengan caramu.</p>
+              <p>
+                GoNotes, GoLib, dan GoFin cukup <strong>Rp 5.000/bulan</strong> atau hemat{" "}
+                <strong>Rp 50.000/tahun</strong>. Bayar praktis lewat DANA, ShopeePay, atau QRIS.
+              </p>
             </div>
             <div className="bento-grid">
               {apps.map((app) => <AppCard key={app.name} app={app} />)}
@@ -311,10 +350,13 @@ export default function App() {
           <div className="container">
             <div className="section-heading inverse">
               <div>
-                <span className="kicker">02 / DIGITAL STUDIO</span>
-                <h2>From brief to<br /><em>breakthrough.</em></h2>
+                <span className="kicker">02 / LAYANAN BISNIS</span>
+                <h2>Butuh website atau<br /><em>sistem khusus?</em></h2>
               </div>
-              <p>Dari ide hingga produk digital yang nyata. Kami menggabungkan strategi, desain, dan teknologi dalam satu proses.</p>
+              <p>
+                Kami bantu wujudkan website usaha, undangan pernikahan digital, hingga sistem
+                kelola kost yang rapi dan siap langsung dipakai.
+              </p>
             </div>
             <div className="service-grid">
               {services.map((service, index) => {
@@ -329,18 +371,18 @@ export default function App() {
                       </div>}
                       {index === 1 && <div className="mini-invite">
                         <i className="invite-orbit" />
-                        <span>G</span><small>YOU’RE INVITED</small>
+                        <span>G</span><small>UNDANGAN DIGITAL</small>
                       </div>}
                       {index === 2 && <div className="mini-kost">
                         <div className="kost-head">
-                          <span>ROOMS</span>
+                          <span>KAMAR</span>
                           <b>92%</b>
                         </div>
                         <div className="kost-rooms">
                           <i className="occupied" /><i className="occupied" /><i className="occupied" />
                           <i className="occupied" /><i className="occupied" /><i />
                         </div>
-                        <div className="kost-foot"><i /><span>BILLING SYNCED</span></div>
+                        <div className="kost-foot"><i /><span>TAGIHAN RAPI</span></div>
                       </div>}
                       <div className="service-icon"><ServiceIcon /></div>
                     </div>
@@ -355,7 +397,7 @@ export default function App() {
                         target="_blank"
                         rel="noopener noreferrer"
                       >
-                        Lihat Layanan <Arrow />
+                        Lihat Detail <Arrow />
                       </a>
                     ) : (
                       <Button variant="light" disabled>Segera Hadir</Button>
@@ -371,19 +413,22 @@ export default function App() {
           <div className="container education-grid">
             <div className="education-copy">
               <span className="kicker">03 / GOEDUKASI</span>
-              <h2>Belajar bukan<br />satu ukuran untuk <span>semua.</span></h2>
-              <p>Platform les privat yang mempertemukan siswa dengan pengajar terbaik. Jadwal fleksibel, materi personal, dan progres yang terukur.</p>
+              <h2>Les privat yang<br />pas dengan <span>ritmemu.</span></h2>
+              <p>
+                Temukan pengajar privat untuk belajar online maupun tatap muka. Jadwal bisa
+                diatur sesuai kesibukan dan materi mengikuti kebutuhan siswa.
+              </p>
               <ul>
-                <li><span>✓</span> Pengajar terverifikasi dan berpengalaman</li>
-                <li><span>✓</span> Belajar online atau tatap muka</li>
-                <li><span>✓</span> Program sesuai kebutuhan siswa</li>
+                <li><span>✓</span> Pengajar berpengalaman dan terseleksi</li>
+                <li><span>✓</span> Bisa belajar online atau tatap muka</li>
+                <li><span>✓</span> Materi dan jadwal fleksibel sesuai kebutuhan</li>
               </ul>
               <div className="education-actions">
-                <Button href="#contact">Daftar Siswa <Arrow /></Button>
-                <Button href="#contact" variant="secondary">Gabung Guru</Button>
+                <Button href={waStudent} external>Daftar Siswa <Arrow /></Button>
+                <Button href={waTutor} variant="secondary" external>Gabung Pengajar</Button>
               </div>
             </div>
-            <div className="education-art" aria-label="Ilustrasi pembelajaran digital">
+            <div className="education-art" aria-label="Ilustrasi les privat GoEdukasi">
               <div className="art-grid" />
               <div className="orbit orbit-one" />
               <div className="orbit orbit-two" />
@@ -392,9 +437,9 @@ export default function App() {
                 <div className="cap-base" />
                 <div className="cap-tassel" />
               </div>
-              <div className="float-card card-student"><span>Student progress</span><strong>+24%</strong></div>
-              <div className="float-card card-session"><i /><span>Session completed</span></div>
-              <div className="art-pill">LEARN • GROW • ACHIEVE</div>
+              <div className="float-card card-student"><span>Progres belajar</span><strong>+24%</strong></div>
+              <div className="float-card card-session"><i /><span>Sesi selesai</span></div>
+              <div className="art-pill">BELAJAR • PAHAM • BERKEMBANG</div>
             </div>
           </div>
         </section>
@@ -407,20 +452,23 @@ export default function App() {
               <img src="/logo.png" alt="" width={32} height={32} />
               <span>Goghotech</span>
             </a>
-            <p>Ekosistem digital Indonesia untuk bekerja, belajar, dan bertumbuh lebih baik.</p>
+            <p>
+              Aplikasi harian terjangkau dan layanan web praktis untuk membantu aktivitas
+              kerja, belajar, dan usahamu.
+            </p>
           </div>
           <div>
-            <h3>Products</h3>
-            <a href="https://notes.goghotech.my.id/" target="_blank" rel="noopener noreferrer">GoNotes</a>
-            <a href="https://lib.goghotech.my.id/" target="_blank" rel="noopener noreferrer">GoLib</a>
-            <a href="https://fin.goghotech.my.id/" target="_blank" rel="noopener noreferrer">GoFin</a>
+            <h3>Aplikasi</h3>
+            <a href="https://notes.goghotech.my.id/" target="_blank" rel="noopener noreferrer">GoNotes (Rp 5.000/bln)</a>
+            <a href="https://lib.goghotech.my.id/" target="_blank" rel="noopener noreferrer">GoLib (Rp 5.000/bln)</a>
+            <a href="https://fin.goghotech.my.id/" target="_blank" rel="noopener noreferrer">GoFin (Rp 5.000/bln)</a>
             <a href="https://test.goghotech.my.id/" target="_blank" rel="noopener noreferrer">GoTest</a>
             <a href="https://games.goghotech.my.id/" target="_blank" rel="noopener noreferrer">GoGames</a>
           </div>
           <div>
-            <h3>Services</h3>
-            <a href="#services">Custom Web</a>
-            <a href="#services">Digital Invitation</a>
+            <h3>Layanan</h3>
+            <a href="https://goweb-sigma.vercel.app/" target="_blank" rel="noopener noreferrer">GoWeb</a>
+            <a href="https://inv.goghotech.my.id/" target="_blank" rel="noopener noreferrer">GoVite</a>
             <a href="#services">GoKost</a>
             <a href="#education">GoEdukasi</a>
           </div>
@@ -436,7 +484,7 @@ export default function App() {
         </div>
         <div className="container footer-bottom">
           <span>© 2026 Goghotech.</span>
-          <div><a href="#apps">Apps</a><a href="#services">Services</a></div>
+          <div><a href="#apps">Aplikasi</a><a href="#services">Layanan</a></div>
         </div>
       </footer>
     </div>
