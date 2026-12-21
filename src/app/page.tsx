@@ -426,6 +426,10 @@ export default function App() {
           </div>
           <div>
             <h3>Kontak</h3>
+            <p style={{ margin: "0 0 8px", fontSize: "0.9rem", lineHeight: 1.5, opacity: 0.8 }}>
+              Jl. Mayjen Widodo Wangkal Gading Probolinggo
+            </p>
+            <a href="tel:082233447474">No. Telepon: 082233447474</a>
             <a href="mailto:goghotech123@gmail.com">goghotech123@gmail.com</a>
             <a href="https://wa.me/6282233447474" target="_blank" rel="noopener noreferrer">WhatsApp</a>
           </div>
